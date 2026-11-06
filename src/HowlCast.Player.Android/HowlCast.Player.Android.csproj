@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- HowlCast Player for Android: internet radio player for HowlCast Server, SHOUTcast and Icecast streams. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>HowlCast.Player.Droid</RootNamespace>
+    <AssemblyName>HowlCastPlayer</AssemblyName>
+    <ApplicationId>com.lonewolfe.howlcastplayer</ApplicationId>
+    <ApplicationTitle>HowlCast Player</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <Company>Lone Wolfe Software</Company>
+    <Copyright>(C)opyright 2026 by Robert Wolfe &amp; Lone Wolfe Software.</Copyright>
+    <!-- 32-bit and 64-bit ARM phones/tablets, plus x86-64 (emulators, Chromebooks) -->
+    <RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!-- Android binding builder chains report nullable warnings that are not real problems -->
+    <NoWarn>$(NoWarn);CA1422;CA1416;XA4211;CS8602;CS8604</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidLinkMode>SdkOnly</AndroidLinkMode>
+    <AndroidUseAapt2>true</AndroidUseAapt2>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <!-- Release signing: build.bat creates howlcast-release.keystore on first use and passes the passwords. -->
+  <PropertyGroup Condition="'$(AndroidSigningKeyStore)' != ''">
+    <AndroidKeyStore>true</AndroidKeyStore>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HowlCast.Player.Core\HowlCast.Player.Core.csproj" />
+  </ItemGroup>
+</Project>
